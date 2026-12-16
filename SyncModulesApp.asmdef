@@ -1,0 +1,7 @@
+{
+    "name": "SyncModulesApp",
+    "references": [ "SyncModulesCs", "SyncModulesViews", "Unity.InputSystem" ],
+    "overrideReferences": true,
+    "precompiledReferences": [ "Newtonsoft.Json.dll" ],
+    "autoReferenced": true
+}
