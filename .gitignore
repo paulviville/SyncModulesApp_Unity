@@ -1,0 +1,2 @@
+# Unity generates them in the client submodule checkout
+*.meta
