@@ -6,8 +6,11 @@ using UnityEngine;
 /// <summary>Options of a Stage.</summary>
 public class StageOptions
 {
-	/// <summary>Clear color, default 0xcccccc.</summary>
-	public Color Background = new Color32( 0xcc, 0xcc, 0xcc, 0xff );
+	/// <summary>
+	/// Clear color. Null ( default ) keeps the camera's own clear settings, the Unity skybox.
+	/// The JS Stage defaults to 0xcccccc: pass new Color32( 0xcc, 0xcc, 0xcc, 0xff ) to match it.
+	/// </summary>
+	public Color? Background;
 
 	/// <summary>Axes and grid helpers.</summary>
 	public bool Debug;
@@ -49,8 +52,11 @@ public class Stage
 			camera = cameraObject.AddComponent<Camera>( );
 		}
 		_camera = camera;
-		_camera.clearFlags = CameraClearFlags.SolidColor;
-		_camera.backgroundColor = options.Background;
+		if ( options.Background is Color background )
+		{
+			_camera.clearFlags = CameraClearFlags.SolidColor;
+			_camera.backgroundColor = background;
+		}
 		_camera.fieldOfView = 50;
 		_camera.nearClipPlane = 0.1f;
 		_camera.farClipPlane = 100;
